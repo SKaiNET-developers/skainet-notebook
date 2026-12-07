@@ -2,7 +2,7 @@
 agp = "9.5.1"
 android-minSdk = "24"
 android-compileSdk = "36"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 shadow = "9.6.1"
 skainet = "0.64.0"
 dokka = "2.3.0"
