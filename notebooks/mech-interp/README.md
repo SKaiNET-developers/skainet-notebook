@@ -4,7 +4,7 @@ Kotlin ports of experiments from [avbiswas/learn-mech-interp](https://github.com
 
 | Notebook | What it does | Original |
 |---|---|---|
-| `world-map-probe.ipynb` | Linear probe for latitude / longitude on the residual stream of Qwen3-0.6B, against a random-init control | `02-inside-the-transformer/09_world_map_probe.py` |
+| `world-map-probe.ipynb` | Linear probe for latitude / longitude on Qwen3-0.6B: residual stream by layer against a random-init control, then attention and MLP outputs per block. Activations are read with forward hooks on the DSL network's named modules | `02-inside-the-transformer/09_world_map_probe.py` |
 
 `cities.csv` (city, lat, lon) is the notebook's data. It is read with a relative path, so start Jupyter from this folder.
 
