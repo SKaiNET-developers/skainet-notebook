@@ -1,6 +1,6 @@
 package sk.ainet.app.notebook.tools
 
-import sk.ainet.context.DefaultDataExecutionContext
+import sk.ainet.context.DataOnlyExecutionContext
 import sk.ainet.lang.tensor.Shape
 import sk.ainet.lang.tensor.Tensor
 import sk.ainet.lang.types.FP32
@@ -11,7 +11,7 @@ import kotlin.test.assertTrue
 
 class UpsampleNearestNeighborTest {
 
-    private val ctx = DefaultDataExecutionContext()
+    private val ctx = DataOnlyExecutionContext()
 
     private fun chessboardHW(h: Int, w: Int, v0: Float = 0f, v1: Float = 1f): Tensor<FP32, Float> {
         val data = ctx.zeros<FP32, Float>(Shape(h, w), FP32::class)
