@@ -4,14 +4,13 @@ import sk.ainet.lang.dag.add
 import sk.ainet.lang.dag.dag
 import sk.ainet.lang.dag.matmul
 import sk.ainet.lang.graph.DefaultExecutionTape
-import sk.ainet.lang.graph.DefaultGraphExecutionContext
+import sk.ainet.lang.graph.RecordingExecutionContext
 import sk.ainet.lang.graph.dsl.toComputeGraph
 import sk.ainet.lang.graph.utils.toGraphviz
-import sk.ainet.lang.nn.DefaultNeuralNetworkExecutionContext
+import sk.ainet.lang.nn.DefinitionContext
 import sk.ainet.lang.nn.dsl.sequential
 import sk.ainet.lang.tape.toComputeGraph
 import sk.ainet.lang.tensor.dsl.tensor
-import sk.ainet.lang.tensor.ops.VoidTensorOps
 import sk.ainet.lang.tensor.sigmoid
 import sk.ainet.lang.types.FP32
 import sk.ainet.tape.Execution
@@ -72,7 +71,7 @@ class LeafNodeRenderDebugTest {
 
     @Test
     fun tape_path_with_synthesizeExternalInputs_flag_decides_whether_leaves_appear() {
-        val nnCtx = DefaultNeuralNetworkExecutionContext()
+        val nnCtx = DefinitionContext()
         val n = sequential<FP32, Float> {
             input(2)
             dense(1)
@@ -84,7 +83,7 @@ class LeafNodeRenderDebugTest {
 
         // Mirror our Module.asDot helper: tape-recording context, run forward,
         // capture tape.
-        val recCtx = DefaultGraphExecutionContext.tape(baseOps = VoidTensorOps())
+        val recCtx = RecordingExecutionContext.symbolic()
         val (tape, _) = recCtx.record {
             val stack = Execution.tapeStack
             val pushed = recCtx.currentTape

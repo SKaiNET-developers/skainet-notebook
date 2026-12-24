@@ -6,6 +6,12 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+### Changed
+- SKaiNET libraries 0.64.0 → 0.70.0 and Kotlin 2.4.21 → 2.5.0. Core 0.70.0 renames the execution contexts and makes a tensor data only; the module renderer (`Module.asDot`) now records on `RecordingExecutionContext.symbolic()`.
+
+### Fixed
+- The build resolves again. The Kotlin Jupyter Gradle plugin adds the repository `maven.pkg.jetbrains.space` to `kotlin-notebook`, that host no longer exists, and a project repository replaces the ones from `settings.gradle.kts`. The module now drops that repository and names Maven Central itself.
+
 ## [0.26.0] - 2026-05-25
 
 ### Added

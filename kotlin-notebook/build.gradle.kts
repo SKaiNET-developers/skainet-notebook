@@ -11,6 +11,17 @@ plugins {
     alias(libs.plugins.jupyter.api)
 }
 
+// The Kotlin Jupyter plugin adds maven.pkg.jetbrains.space to this project. That host is gone, and a repository
+// declared on a project replaces the ones in settings.gradle.kts, so nothing resolved. Everything this module
+// needs is on Maven Central.
+fun dropDeadRepositories() = repositories.removeIf { it is MavenArtifactRepository && it.url.host == "maven.pkg.jetbrains.space" }
+dropDeadRepositories()
+afterEvaluate { dropDeadRepositories() }
+repositories {
+    mavenCentral()
+    google()
+}
+
 // Configuration to resolve source JARs for dependencies (we'll include only SKaiNET libs)
 val skainetSources by configurations.creating {
     isCanBeResolved = true

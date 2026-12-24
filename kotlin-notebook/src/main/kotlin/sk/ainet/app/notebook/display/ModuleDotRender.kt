@@ -2,12 +2,11 @@ package sk.ainet.app.notebook.display
 
 import sk.ainet.lang.graph.DefaultComputeGraph
 import sk.ainet.lang.graph.DefaultExecutionTape
-import sk.ainet.lang.graph.DefaultGraphExecutionContext
+import sk.ainet.lang.graph.RecordingExecutionContext
 import sk.ainet.lang.graph.utils.toGraphviz
 import sk.ainet.lang.nn.Module
 import sk.ainet.lang.tape.toComputeGraph
 import sk.ainet.lang.tensor.Tensor
-import sk.ainet.lang.tensor.ops.VoidTensorOps
 import sk.ainet.lang.types.DType
 import sk.ainet.tape.Execution
 
@@ -28,7 +27,7 @@ import sk.ainet.tape.Execution
  * n.asDot(x)
  * ```
  *
- * The recording context uses [VoidTensorOps] (shape-only, no real
+ * The recording context is symbolic (shape-only, no real
  * computation), so this is cheap and side-effect-free regardless of what
  * the model would do at training/eval time. The same gradient tracer
  * underpins SKaiNET's autograd path — visualizing a module here exercises
@@ -41,7 +40,7 @@ public fun <T : DType, V> Module<T, V>.asDot(
     input: Tensor<T, V>,
     rankdir: String = "LR"
 ): Dot {
-    val ctx = DefaultGraphExecutionContext.tape(baseOps = VoidTensorOps())
+    val ctx = RecordingExecutionContext.symbolic()
     val module = this
     val (tape, _) = ctx.record {
         val stack = Execution.tapeStack
